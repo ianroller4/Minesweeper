@@ -1,8 +1,11 @@
 #include "raylib.h"
 #include "view.h"
+#include "model.h"
 
 namespace Mines {
     int runMinesweeper() {
+        Model model;
+        model.initBoard();
 
         SetTargetFPS(60);
         {
@@ -11,7 +14,7 @@ namespace Mines {
 
             while (!WindowShouldClose()) {
                 BeginDrawing();
-                view.draw();
+                view.draw(model);
                 EndDrawing();
             }
         }

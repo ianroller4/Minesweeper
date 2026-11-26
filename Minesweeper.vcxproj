@@ -142,10 +142,15 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\layout.cpp" />
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\model.cpp" />
     <ClCompile Include="src\view.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\cell.h" />
+    <ClInclude Include="src\layout.h" />
+    <ClInclude Include="src\model.h" />
     <ClInclude Include="src\view.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
