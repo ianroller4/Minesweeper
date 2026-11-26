@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Minesweeper.vcxproj" Id="44e807bf-fec8-4d5b-b5ca-8f021d0d6169" />
+</Solution>
