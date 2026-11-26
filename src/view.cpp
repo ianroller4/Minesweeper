@@ -14,6 +14,15 @@ namespace Mines {
 						break;
 					case Cell::CellState::REVEALED:
 						DrawRectangleRec(r, GRAY);
+						if (!model.board[i][j].isMine) {
+							int mineNum = model.board[i][j].adjacentMines;
+							if (mineNum > 0) {
+								DrawText(std::to_string(mineNum).c_str(), r.x + r.width/2, r.y, 50, DARKGREEN);
+							}
+						}
+						else {
+							DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, RED);
+						}
 						break;
 					case Cell::CellState::FLAGGED:
 						break;

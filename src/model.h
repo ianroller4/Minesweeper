@@ -1,12 +1,17 @@
 #pragma once
 #include <vector>
 #include "cell.h"
+#include <random>
 
 namespace Mines {
 	class Model {
 	public:
 		static constexpr int boardWidth = 9;
 		static constexpr int boardHeight = 9;
+		static constexpr int mines = 10;
+
+		bool firstClick = true;
+
 		std::vector < std::vector<Cell>> board;
 
 		enum class GameState { WON, LOST, PLAYING };
@@ -14,6 +19,7 @@ namespace Mines {
 		// Class Functions
 		void initBoard();
 		GameState state();
-		void setMines();
+		void setMines(int x, int y);
+		void tryMove(int x, int y);
 	};
 }

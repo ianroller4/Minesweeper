@@ -3,11 +3,10 @@
 
 namespace Mines {
     Rectangle Layout::board() {
-        return { Left, Top, Model::boardWidth * CellSize, Model::boardHeight * CellSize }; // Replace with the rectangle covering all cells.
+        return { Left, Top, Model::boardWidth * CellSize, Model::boardHeight * CellSize }; 
     }
 
     Rectangle Layout::cellRect(int x, int y) {
-        // TODO by You.
         return { Left + x * CellSize, Top + y * CellSize, CellSize, CellSize };
     }
 
