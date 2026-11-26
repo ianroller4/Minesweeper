@@ -22,20 +22,26 @@ namespace Mines {
 			}
 		}
 		// Loop through each cell
-		for (int i = 0; i < board.size(); i++) {
-			for (int j = 0; j < board[i].size(); j++) {
+		for (int i = 0; i < boardWidth; i++) {
+			for (int j = 0; j < boardHeight; j++) {
+				
 				// Loop through neighbour cells
-				for (int r = i - 1; r < i + 1; r++) {
-					for (int c = j - 1; c < j + 1; c++) {
-						// Check if in bounds
-						if (r >= 0 && c >= 0 && r < board.size() && c < board[i].size()) {
-							// Check if is mine
-							if (board[r][c].isMine) {
-								std::cout << "Sadie\n";
+				for (int r : {-1, 0, 1}) {
+					for (int c : {-1, 0, 1}) {
+
+						if (r == 0 && c == 0) {
+							continue;
+						}
+
+						int x = i + r;
+						int y = j + c;
+
+						if (x >= 0 && x < boardWidth && y >= 0 && y < boardHeight) {
+							if (board[x][y].isMine) {
 								board[i][j].adjacentMines++;
-								std::cout << board[i][j].adjacentMines << '\n';
 							}
 						}
+
 					}
 				}
 			}
