@@ -53,24 +53,28 @@ namespace Mines {
 	}
 
 	void Model::tryMove(int x, int y) {
-		if (firstClick) {
-			firstClick = false;
-			setMines(x, y);
-		}
-		if (board[x][y].state == Cell::CellState::UNREVEALED) {
-			board[x][y].state = Cell::CellState::REVEALED;
-			if (board[x][y].isMine) {
-				gameState = GameState::LOST;
+		if (gameState == GameState::PLAYING) {
+			if (firstClick) {
+				firstClick = false;
+				setMines(x, y);
+			}
+			if (board[x][y].state == Cell::CellState::UNREVEALED) {
+				board[x][y].state = Cell::CellState::REVEALED;
+				if (board[x][y].isMine) {
+					gameOver();
+				}
 			}
 		}
 	}
 
 	void Model::tryFlag(int x, int y) {
-		if (board[x][y].state == Cell::CellState::UNREVEALED) {
-			board[x][y].state = Cell::CellState::FLAGGED;
-		}
-		else if (board[x][y].state == Cell::CellState::FLAGGED) {
-			board[x][y].state = Cell::CellState::UNREVEALED;
+		if (gameState == GameState::PLAYING) {
+			if (board[x][y].state == Cell::CellState::UNREVEALED) {
+				board[x][y].state = Cell::CellState::FLAGGED;
+			}
+			else if (board[x][y].state == Cell::CellState::FLAGGED) {
+				board[x][y].state = Cell::CellState::UNREVEALED;
+			}
 		}
 	}
 
@@ -85,6 +89,21 @@ namespace Mines {
 	}
 
 	void Model::gameOver() {
+		gameState = GameState::LOST;
+		for (int i = 0; i < boardWidth; i++) {
+			for (int j = 0; j < boardHeight; j++) {
+				if (board[i][j].isMine) {
+					board[i][j].state = Cell::CellState::REVEALED;
+				}
+			}
+		}
+	}
+
+	void Model::winCheck() {
+
+	}
+
+	void Model::win() {
 
 	}
 }

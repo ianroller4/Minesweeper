@@ -30,5 +30,7 @@ namespace Mines {
 	private:
 		void setAdjacentCounts();
 		void gameOver();
+		void winCheck();
+		void win();
 	};
 }
