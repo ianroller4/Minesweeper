@@ -16,7 +16,7 @@ namespace Mines {
 		while (placedMines < mines) {
 			int randX = distribX(gen);
 			int randY = distribY(gen);
-			if (x != randX && y != randY) {
+			if (x != randX && y != randY && !board[randX][randY].isMine) {
 				board[randX][randY].isMine = true;
 				placedMines++;
 			}
@@ -76,5 +76,15 @@ namespace Mines {
 
 	Model::GameState Model::state() {
 		return gameState;
+	}
+
+	void Model::reset() {
+		gameState = GameState::PLAYING;
+		initBoard();
+		firstClick = true;
+	}
+
+	void Model::gameOver() {
+
 	}
 }

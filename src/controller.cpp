@@ -2,6 +2,20 @@
 
 namespace Mines {
 	void Controller::handleInput(Model& model) {
+		// Debug mode
+		if (IsKeyDown(KEY_Q)) {
+			model.debug = true;
+		}
+		else {
+			model.debug = false;
+		}
+
+		// Check for reset
+		if (IsKeyPressed(KEY_R)) {
+			model.reset();
+		}
+
+		// Mouse Input
 		if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
 			std::optional<Vector2> optCoor = Layout::cellAt(GetMousePosition());
 			if (optCoor != std::nullopt) {

@@ -16,8 +16,35 @@ namespace Mines {
 						DrawRectangleRec(r, GRAY);
 						if (!model.board[i][j].isMine) {
 							int mineNum = model.board[i][j].adjacentMines;
+							Color numCol = WHITE;
 							if (mineNum > 0) {
-								DrawText(std::to_string(mineNum).c_str(), r.x + r.width/2, r.y, 50, DARKGREEN);
+								switch (mineNum) {
+									case 1:
+										numCol = SKYBLUE;
+										break;
+									case 2:
+										numCol = GREEN;
+										break;
+									case 3:
+										numCol = RED;
+										break;
+									case 4:
+										numCol = DARKBLUE;
+										break;
+									case 5:
+										numCol = BROWN;
+										break;
+									case 6:
+										numCol = BLUE;
+										break;
+									case 7:
+										numCol = BLACK;
+										break;
+									case 8:
+										numCol = GRAY;
+										break;
+								}
+								DrawText(std::to_string(mineNum).c_str(), r.x + r.width / 2, r.y, 50, numCol);
 							}
 						}
 						else {
@@ -32,6 +59,52 @@ namespace Mines {
 
 			}
 		}
+
+		// Debug Overlay
+		if (model.debug) {
+			for (int i = 0; i < model.board.size(); i++) {
+				for (int j = 0; j < model.board[i].size(); j++) {
+					Rectangle r = Layout::cellRect(i, j);
+					if (model.board[i][j].isMine) {
+						DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, RED);
+					}
+					else {
+						int mineNum = model.board[i][j].adjacentMines;
+						Color numCol = WHITE;
+						if (mineNum > 0) {
+							switch (mineNum) {
+							case 1:
+								numCol = SKYBLUE;
+								break;
+							case 2:
+								numCol = GREEN;
+								break;
+							case 3:
+								numCol = RED;
+								break;
+							case 4:
+								numCol = DARKBLUE;
+								break;
+							case 5:
+								numCol = BROWN;
+								break;
+							case 6:
+								numCol = BLUE;
+								break;
+							case 7:
+								numCol = BLACK;
+								break;
+							case 8:
+								numCol = GRAY;
+								break;
+							}
+							DrawText(std::to_string(mineNum).c_str(), r.x + r.width / 2, r.y, 50, numCol);
+						}
+					}
+				}
+			}
+		}
+
 		// Draw Grid Overlay
 		for (int i = 0; i < model.board.size(); i++) {
 			for (int j = 0; j < model.board[i].size(); j++) {
@@ -39,6 +112,7 @@ namespace Mines {
 				DrawRectangleLinesEx(r, 1, BLACK);
 			}
 		}
+
 		// Draw Selection Rect
 		Vector2 mp = GetMousePosition();
 		std::optional<Vector2> optCoor = Layout::cellAt(mp);

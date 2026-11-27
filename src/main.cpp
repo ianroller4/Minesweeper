@@ -28,7 +28,6 @@ namespace Mines {
     }
 }
 
-int main(void)
-{
+int main() {
     return Mines::runMinesweeper();
 }

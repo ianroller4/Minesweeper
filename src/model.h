@@ -10,7 +10,9 @@ namespace Mines {
 		static constexpr int boardHeight = 9;
 		static constexpr int mines = 10;
 
+
 		bool firstClick = true;
+		bool debug = false;
 
 		std::vector < std::vector<Cell>> board;
 
@@ -23,7 +25,10 @@ namespace Mines {
 		void setMines(int x, int y);
 		void tryMove(int x, int y);
 		void tryFlag(int x, int y);
+
+		void reset();
 	private:
 		void setAdjacentCounts();
+		void gameOver();
 	};
 }
