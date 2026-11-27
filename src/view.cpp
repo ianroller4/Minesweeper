@@ -132,9 +132,22 @@ namespace Mines {
 		else if (model.state() == Model::GameState::LOST) {
 			DrawText("Lost", windowW() - infoBoxWidth, 100, 50, WHITE);
 		}
+		else if (model.state() == Model::GameState::PAUSED) {
+			DrawText("Paused", windowW() - infoBoxWidth, 100, 50, WHITE);
+		}
 		else {
 			DrawText("Playing", windowW() - infoBoxWidth, 100, 50, WHITE);
 		}
+
+		// Mine counter
+		int mineCount = model.mines - model.flags;
+		std::string mineCountStr = "Mines: " + std::to_string(mineCount);
+		DrawText(mineCountStr.c_str(), windowW() - infoBoxWidth, 200, 50, WHITE);
+
+		// Draw Timer
+		int time = (int)model.timer;
+		std::string timerStr = "Time: " + std::to_string(time);
+		DrawText(timerStr.c_str(), windowW() - infoBoxWidth, 300, 50, WHITE);
 	}
 
 	int View::windowW() {

@@ -1,6 +1,7 @@
 #pragma once
 #include <vector>
 #include "cell.h"
+#include "raylib.h"
 #include <random>
 
 namespace Mines {
@@ -10,14 +11,16 @@ namespace Mines {
 		static constexpr int boardHeight = 9;
 		static constexpr int mines = 10;
 
+		int flags = 0;
+		float timer = 0;
 
 		bool firstClick = true;
 		bool debug = false;
 
 		std::vector < std::vector<Cell>> board;
 
-		enum class GameState { WON, LOST, PLAYING };
-		GameState gameState = GameState::PLAYING;
+		enum class GameState { WON, LOST, PLAYING, PAUSED };
+		GameState gameState = GameState::PAUSED;
 
 		// Class Functions
 		void initBoard();
@@ -27,6 +30,7 @@ namespace Mines {
 		void tryFlag(int x, int y);
 
 		void reset();
+		void updateTimer();
 	private:
 		void setAdjacentCounts();
 		void gameOver();

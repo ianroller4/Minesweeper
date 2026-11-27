@@ -53,6 +53,9 @@ namespace Mines {
 	}
 
 	void Model::tryMove(int x, int y) {
+		if (gameState == GameState::PAUSED) {
+			gameState = GameState::PLAYING;
+		}
 		if (gameState == GameState::PLAYING) {
 			if (firstClick) {
 				firstClick = false;
@@ -64,6 +67,9 @@ namespace Mines {
 					gameOver();
 				}
 			}
+			if (gameState == GameState::PLAYING) {
+				winCheck();
+			}
 		}
 	}
 
@@ -71,9 +77,11 @@ namespace Mines {
 		if (gameState == GameState::PLAYING) {
 			if (board[x][y].state == Cell::CellState::UNREVEALED) {
 				board[x][y].state = Cell::CellState::FLAGGED;
+				flags++;
 			}
 			else if (board[x][y].state == Cell::CellState::FLAGGED) {
 				board[x][y].state = Cell::CellState::UNREVEALED;
+				flags--;
 			}
 		}
 	}
@@ -83,9 +91,17 @@ namespace Mines {
 	}
 
 	void Model::reset() {
-		gameState = GameState::PLAYING;
+		gameState = GameState::PAUSED;
 		initBoard();
 		firstClick = true;
+		flags = 0;
+		timer = 0.0f;
+	}
+
+	void Model::updateTimer() {
+		if (gameState == GameState::PLAYING) {
+			timer += GetFrameTime();
+		}
 	}
 
 	void Model::gameOver() {
@@ -100,10 +116,28 @@ namespace Mines {
 	}
 
 	void Model::winCheck() {
+		int revealed = 0;
+		for (int i = 0; i < boardWidth; i++) {
+			for (int j = 0; j < boardHeight; j++) {
+				if (board[i][j].state == Cell::CellState::REVEALED) {
+					revealed++;
+				}
+			}
+		}
 
+		if (revealed == boardWidth * boardHeight - mines) {
+			win();
+		}
 	}
 
 	void Model::win() {
-
+		gameState = GameState::WON;
+		for (int i = 0; i < boardWidth; i++) {
+			for (int j = 0; j < boardHeight; j++) {
+				if (board[i][j].isMine) {
+					board[i][j].state = Cell::CellState::FLAGGED;
+				}
+			}
+		}
 	}
 }

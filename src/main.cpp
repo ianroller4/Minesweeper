@@ -16,7 +16,7 @@ namespace Mines {
 
             while (!WindowShouldClose()) {
                 controller.handleInput(model);
-
+                model.updateTimer();
                 BeginDrawing();
                 view.draw(model);
                 EndDrawing();
