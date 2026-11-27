@@ -15,11 +15,15 @@ namespace Mines {
 		std::vector < std::vector<Cell>> board;
 
 		enum class GameState { WON, LOST, PLAYING };
+		GameState gameState = GameState::PLAYING;
 
 		// Class Functions
 		void initBoard();
 		GameState state();
 		void setMines(int x, int y);
 		void tryMove(int x, int y);
+		void tryFlag(int x, int y);
+	private:
+		void setAdjacentCounts();
 	};
 }

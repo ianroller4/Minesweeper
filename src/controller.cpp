@@ -9,5 +9,12 @@ namespace Mines {
 				model.tryMove(coor.x, coor.y);
 			}
 		}
+		else if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+			std::optional<Vector2> optCoor = Layout::cellAt(GetMousePosition());
+			if (optCoor != std::nullopt) {
+				Vector2 coor = optCoor.value();
+				model.tryFlag(coor.x, coor.y);
+			}
+		}
 	}
 }

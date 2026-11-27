@@ -25,6 +25,8 @@ namespace Mines {
 						}
 						break;
 					case Cell::CellState::FLAGGED:
+						DrawRectangleRec(r, BLUE);
+						DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, ORANGE);
 						break;
 				}
 
@@ -46,6 +48,8 @@ namespace Mines {
 		}
 
 		// Draw Info Box
+		int infoBoxWidth = windowW() / 3;
+		DrawRectangle(windowW() - infoBoxWidth, 0, infoBoxWidth, windowH(), DARKGRAY);
 	}
 
 	int View::windowW() {

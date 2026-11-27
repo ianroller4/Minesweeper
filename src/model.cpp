@@ -21,10 +21,14 @@ namespace Mines {
 				placedMines++;
 			}
 		}
+		setAdjacentCounts();
+	}
+
+	void Model::setAdjacentCounts() {
 		// Loop through each cell
 		for (int i = 0; i < boardWidth; i++) {
 			for (int j = 0; j < boardHeight; j++) {
-				
+
 				// Loop through neighbour cells
 				for (int r : {-1, 0, 1}) {
 					for (int c : {-1, 0, 1}) {
@@ -55,10 +59,22 @@ namespace Mines {
 		}
 		if (board[x][y].state == Cell::CellState::UNREVEALED) {
 			board[x][y].state = Cell::CellState::REVEALED;
+			if (board[x][y].isMine) {
+				gameState = GameState::LOST;
+			}
 		}
 	}
 
-	//Model::GameState Model::state() {
+	void Model::tryFlag(int x, int y) {
+		if (board[x][y].state == Cell::CellState::UNREVEALED) {
+			board[x][y].state = Cell::CellState::FLAGGED;
+		}
+		else if (board[x][y].state == Cell::CellState::FLAGGED) {
+			board[x][y].state = Cell::CellState::UNREVEALED;
+		}
+	}
 
-	//}
+	Model::GameState Model::state() {
+		return gameState;
+	}
 }
