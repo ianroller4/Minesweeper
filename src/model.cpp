@@ -78,7 +78,7 @@ namespace Mines {
 		}
 	}
 
-	Model::GameState Model::state() {
+	Model::GameState Model::state() const {
 		return gameState;
 	}
 

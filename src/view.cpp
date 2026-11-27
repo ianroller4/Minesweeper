@@ -124,6 +124,17 @@ namespace Mines {
 		// Draw Info Box
 		int infoBoxWidth = windowW() / 3;
 		DrawRectangle(windowW() - infoBoxWidth, 0, infoBoxWidth, windowH(), DARKGRAY);
+
+		// Game status
+		if (model.state() == Model::GameState::WON) {
+			DrawText("Won", windowW() - infoBoxWidth, 100, 50, WHITE);
+		}
+		else if (model.state() == Model::GameState::LOST) {
+			DrawText("Lost", windowW() - infoBoxWidth, 100, 50, WHITE);
+		}
+		else {
+			DrawText("Playing", windowW() - infoBoxWidth, 100, 50, WHITE);
+		}
 	}
 
 	int View::windowW() {

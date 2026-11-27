@@ -21,7 +21,7 @@ namespace Mines {
 
 		// Class Functions
 		void initBoard();
-		GameState state();
+		GameState state() const;
 		void setMines(int x, int y);
 		void tryMove(int x, int y);
 		void tryFlag(int x, int y);
