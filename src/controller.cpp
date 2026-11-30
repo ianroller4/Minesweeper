@@ -10,10 +10,16 @@ namespace Mines {
 			model.debug = false;
 		}
 
+		// Print mine counts
+		if (IsKeyPressed(KEY_P)) {
+			model.printMineCounts();
+		}
+
 		// Check for reset
 		if (IsKeyPressed(KEY_R)) {
 			model.reset();
 		}
+
 
 		// Mouse Input
 		if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {

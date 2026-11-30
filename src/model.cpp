@@ -140,4 +140,18 @@ namespace Mines {
 			}
 		}
 	}
+
+	void Model::printMineCounts() {
+		for (int i = 0; i < boardWidth; i++) {
+			for (int j = 0; j < boardHeight; j++) {
+				if (board[i][j].isMine) {
+					std::cout << "M ";
+				}
+				else {
+					std::cout << board[i][j].adjacentMines << " ";
+				}
+			}
+			std::cout << '\n';
+		}
+	}
 }

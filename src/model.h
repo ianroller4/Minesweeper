@@ -3,6 +3,7 @@
 #include "cell.h"
 #include "raylib.h"
 #include <random>
+#include <iostream>
 
 namespace Mines {
 	class Model {
@@ -31,6 +32,7 @@ namespace Mines {
 
 		void reset();
 		void updateTimer();
+		void printMineCounts();
 	private:
 		void setAdjacentCounts();
 		void gameOver();
