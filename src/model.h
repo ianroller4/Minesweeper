@@ -4,6 +4,7 @@
 #include "raylib.h"
 #include <random>
 #include <iostream>
+#include <array>
 
 namespace Mines {
 	class Model {
