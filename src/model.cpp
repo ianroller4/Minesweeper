@@ -61,7 +61,7 @@ namespace Mines {
 				firstClick = false;
 				setMines(x, y);
 			}
-			if (board[x][y].state == Cell::CellState::UNREVEALED) {
+			if (board[x][y].state == Cell::CellState::UNREVEALED || board[x][y].state == Cell::CellState::QUESTION) {
 				board[x][y].state = Cell::CellState::REVEALED;
 				if (board[x][y].isMine) {
 					gameOver();
@@ -70,6 +70,7 @@ namespace Mines {
 			if (gameState == GameState::PLAYING) {
 				winCheck();
 			}
+			leftClicks++;
 		}
 	}
 
@@ -80,9 +81,13 @@ namespace Mines {
 				flags++;
 			}
 			else if (board[x][y].state == Cell::CellState::FLAGGED) {
-				board[x][y].state = Cell::CellState::UNREVEALED;
+				board[x][y].state = Cell::CellState::QUESTION;
 				flags--;
 			}
+			else if (board[x][y].state == Cell::CellState::QUESTION) {
+				board[x][y].state = Cell::CellState::UNREVEALED;
+			}
+			rightClicks++;
 		}
 	}
 
@@ -96,6 +101,8 @@ namespace Mines {
 		firstClick = true;
 		flags = 0;
 		timer = 0.0f;
+		leftClicks = 0;
+		rightClicks = 0;
 	}
 
 	void Model::updateTimer() {

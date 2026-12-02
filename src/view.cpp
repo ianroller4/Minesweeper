@@ -55,6 +55,10 @@ namespace Mines {
 						DrawRectangleRec(r, BLUE);
 						DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, ORANGE);
 						break;
+					case Cell::CellState::QUESTION:
+						DrawRectangleRec(r, BLUE);
+						DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, BLACK);
+						break;
 				}
 
 			}
@@ -148,6 +152,12 @@ namespace Mines {
 		int time = (int)model.timer;
 		std::string timerStr = "Time: " + std::to_string(time);
 		DrawText(timerStr.c_str(), windowW() - infoBoxWidth, 300, 50, WHITE);
+
+		// Draw Click Counts
+		std::string leftClickStr = "Left Clicks: " + std::to_string(model.leftClicks);
+		std::string rightClickStr = "Right Clicks: " + std::to_string(model.rightClicks);
+		DrawText(leftClickStr.c_str(), windowW() - infoBoxWidth, 400, 20, WHITE);
+		DrawText(rightClickStr.c_str(), windowW() - infoBoxWidth, 450, 20, WHITE);
 	}
 
 	int View::windowW() {

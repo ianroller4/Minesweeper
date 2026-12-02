@@ -6,7 +6,7 @@ namespace Mines {
 		bool isMine;
 		int adjacentMines;
 
-		enum class CellState { UNREVEALED, REVEALED, FLAGGED };
+		enum class CellState { UNREVEALED, REVEALED, FLAGGED, QUESTION };
 
 		CellState state;
 

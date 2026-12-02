@@ -18,6 +18,9 @@ namespace Mines {
 		bool firstClick = true;
 		bool debug = false;
 
+		int leftClicks = 0;
+		int rightClicks = 0;
+
 		std::vector < std::vector<Cell>> board;
 
 		enum class GameState { WON, LOST, PLAYING, PAUSED };
