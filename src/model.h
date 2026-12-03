@@ -10,9 +10,9 @@
 namespace Mines {
 	class Model {
 	public:
-		static constexpr int boardWidth = 9;
-		static constexpr int boardHeight = 9;
-		static constexpr int mines = 10;
+		int boardWidth = 9;
+		int boardHeight = 9;
+		int mines = 10;
 
 		int flags = 0;
 		float timer = 0;

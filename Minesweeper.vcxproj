@@ -143,7 +143,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\controller.cpp" />
-    <ClCompile Include="src\layout.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\model.cpp" />
     <ClCompile Include="src\view.cpp" />
@@ -153,7 +152,6 @@
     <ClInclude Include="src\controller.h" />
     <ClInclude Include="src\Difficulties.h" />
     <ClInclude Include="src\Difficulty.h" />
-    <ClInclude Include="src\layout.h" />
     <ClInclude Include="src\model.h" />
     <ClInclude Include="src\view.h" />
   </ItemGroup>
