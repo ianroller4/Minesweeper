@@ -11,9 +11,8 @@ namespace Mines {
 
         SetTargetFPS(60);
         {
+            InitWindow(View::windowW(), View::windowH(), "Raysweeper");
             View view;
-            InitWindow(view.windowW(), view.windowH(), "Raysweeper");
-
             while (!WindowShouldClose()) {
                 controller.handleInput(model);
                 model.updateTimer();
