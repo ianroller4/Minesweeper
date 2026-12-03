@@ -22,6 +22,9 @@ namespace Mines {
 		int leftClicks = 0;
 		int rightClicks = 0;
 
+		int gameLostX;
+		int gameLostY;
+
 		std::vector < std::vector<Cell>> board;
 
 		enum class GameState { WON, LOST, PLAYING, PAUSED };

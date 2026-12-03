@@ -143,6 +143,19 @@ namespace Mines {
 			DrawText("Playing", windowW() - infoBoxWidth, 100, 50, WHITE);
 		}
 
+		if (model.state() == Model::GameState::LOST) {
+			for (int i = 0; i < model.board.size(); i++) {
+				for (int j = 0; j < model.board[i].size(); j++) {
+					if (!model.board[i][j].isMine && model.board[i][j].state == Cell::CellState::FLAGGED) {
+						Rectangle r = Layout::cellRect(i, j);
+						DrawRectangleLinesEx(r, 4, GREEN);
+					}
+				}
+			}
+			Rectangle r = Layout::cellRect(model.gameLostX, model.gameLostY);
+			DrawRectangleLinesEx(r, 4, GREEN);
+		}
+
 		// Mine counter
 		int mineCount = model.mines - model.flags;
 		std::string mineCountStr = "Mines: " + std::to_string(mineCount);

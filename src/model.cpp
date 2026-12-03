@@ -64,6 +64,8 @@ namespace Mines {
 			if (board[x][y].state == Cell::CellState::UNREVEALED || board[x][y].state == Cell::CellState::QUESTION) {
 				board[x][y].state = Cell::CellState::REVEALED;
 				if (board[x][y].isMine) {
+					gameLostX = x;
+					gameLostY = y;
 					gameOver();
 				}
 			}
