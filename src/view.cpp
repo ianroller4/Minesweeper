@@ -140,6 +140,9 @@ namespace Mines {
 		else if (model.state() == Model::GameState::PAUSED) {
 			DrawText("Paused", windowW() - infoBoxWidth, 100, 50, WHITE);
 		}
+		else if (model.state() == Model::GameState::GAME_START) {
+			DrawText("Click Cell to Start", windowW() - infoBoxWidth, 100, 50, WHITE);
+		}
 		else {
 			DrawText("Playing", windowW() - infoBoxWidth, 100, 50, WHITE);
 		}
@@ -175,10 +178,10 @@ namespace Mines {
 	}
 
 	int View::windowW() {
-		return 900;
+		return 1920;
 	}
 
 	int View::windowH() {
-		return 600;
+		return 1080;
 	}
 }

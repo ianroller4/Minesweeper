@@ -10,28 +10,31 @@
 namespace Mines {
 	class Model {
 	public:
-		int boardWidth = 9;
-		int boardHeight = 9;
-		int mines = 10;
+		// Current Board Values
+		int boardWidth = 9; // Width of game board
+		int boardHeight = 9; // Height of game board
+		int mines = 10; // Number of mines placed
 
-		int flags = 0;
-		float timer = 0;
-
-		bool firstClick = true;
-		bool debug = false;
-
-		int leftClicks = 0;
-		int rightClicks = 0;
-
-		int gameLostX;
-		int gameLostY;
-
+		// Game Board
 		std::vector < std::vector<Cell>> board;
 
-		enum class GameState { WON, LOST, PLAYING, PAUSED };
-		GameState gameState = GameState::PAUSED;
+		// Game stats data
+		int flags = 0; // Count of placed flags
+		float timer = 0; // Game timer
+		int leftClicks = 0; // Count of left clicks
+		int rightClicks = 0; // Count of right clicks
+		int gameLostX; // X coordinate of mine that lost the game
+		int gameLostY; // Y coordinate of mine that lost the game
+		bool firstClick = true; // Whether or not the player has done their first move
 
-		// Class Functions
+		// Debug Mode
+		bool debug = false; 
+
+		// Game State
+		enum class GameState { WON, LOST, PLAYING, PAUSED, GAME_START };
+		GameState gameState = GameState::GAME_START;
+
+		// Model Class Functions
 		void initBoard();
 		GameState state() const;
 		void setMines(int x, int y);
@@ -40,7 +43,6 @@ namespace Mines {
 		void reset();
 		void updateTimer();
 		void printMineCounts();
-		void changeDifficulty(int dif);
 		void pauseGame();
 
 		// Board Layout Information and Functions
