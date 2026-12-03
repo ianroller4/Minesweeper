@@ -172,4 +172,32 @@ namespace Mines {
 			gameState = GameState::PLAYING;
 		}
 	}
+
+	Rectangle Model::getBoard() {
+		return { Left, Top, boardWidth * CellSize, boardHeight * CellSize };
+	}
+
+	Rectangle Model::cellRect(int x, int y) {
+		return { Left + x * CellSize, Top + y * CellSize, CellSize, CellSize };
+	}
+
+	std::optional<Vector2> Model::cellAt(Vector2 point) {
+		// First check if mouse is on the board (can exit out earlier if we check this before looping through board)
+		if (CheckCollisionPointRec(point, getBoard())) {
+			// On board so loop through board cells
+			for (int i = 0; i < boardWidth; i++) {
+				for (int j = 0; j < boardHeight; j++) {
+					// Return if mouse is colliding with the current cells rect
+					if (CheckCollisionPointRec(point, cellRect(i, j))) {
+						Vector2 coor = { i, j };
+						return coor;
+					}
+				}
+			}
+		}
+		else {
+			// Return nullopt only when the point is off the board. You can use board() to detect this.
+			return std::nullopt;
+		}
+	}
 }

@@ -1,13 +1,14 @@
 #include "view.h"
 
 namespace Mines {
-	void View::draw(const Model& model) {
+	void View::draw(Model& model) {
 		ClearBackground(LIGHTGRAY);
+
 		// Draw Play Area
 		// Draw Cells based on status
 		for (int i = 0; i < model.board.size(); i++) {
 			for (int j = 0; j < model.board[i].size(); j++) {
-				Rectangle r = Layout::cellRect(i, j);
+				Rectangle r = model.cellRect(i, j);
 				switch (model.board[i][j].state) {
 					case Cell::CellState::UNREVEALED:
 						DrawRectangleRec(r, BLUE);
@@ -68,7 +69,7 @@ namespace Mines {
 		if (model.debug) {
 			for (int i = 0; i < model.board.size(); i++) {
 				for (int j = 0; j < model.board[i].size(); j++) {
-					Rectangle r = Layout::cellRect(i, j);
+					Rectangle r = model.cellRect(i, j);
 					if (model.board[i][j].isMine) {
 						DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, RED);
 					}
@@ -112,17 +113,17 @@ namespace Mines {
 		// Draw Grid Overlay
 		for (int i = 0; i < model.board.size(); i++) {
 			for (int j = 0; j < model.board[i].size(); j++) {
-				Rectangle r = Layout::cellRect(i, j);
+				Rectangle r = model.cellRect(i, j);
 				DrawRectangleLinesEx(r, 1, BLACK);
 			}
 		}
 
 		// Draw Selection Rect
 		Vector2 mp = GetMousePosition();
-		std::optional<Vector2> optCoor = Layout::cellAt(mp);
+		std::optional<Vector2> optCoor = model.cellAt(mp);
 		if (optCoor != std::nullopt) {
 			Vector2 coor = optCoor.value();
-			DrawRectangleLinesEx(Layout::cellRect(coor.x, coor.y), 4, YELLOW);
+			DrawRectangleLinesEx(model.cellRect(coor.x, coor.y), 4, YELLOW);
 		}
 
 		// Draw Info Box
@@ -147,12 +148,12 @@ namespace Mines {
 			for (int i = 0; i < model.board.size(); i++) {
 				for (int j = 0; j < model.board[i].size(); j++) {
 					if (!model.board[i][j].isMine && model.board[i][j].state == Cell::CellState::FLAGGED) {
-						Rectangle r = Layout::cellRect(i, j);
+						Rectangle r = model.cellRect(i, j);
 						DrawRectangleLinesEx(r, 4, GREEN);
 					}
 				}
 			}
-			Rectangle r = Layout::cellRect(model.gameLostX, model.gameLostY);
+			Rectangle r = model.cellRect(model.gameLostX, model.gameLostY);
 			DrawRectangleLinesEx(r, 4, GREEN);
 		}
 

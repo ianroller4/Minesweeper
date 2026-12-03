@@ -5,6 +5,7 @@
 #include <random>
 #include <iostream>
 #include <array>
+#include <optional>
 
 namespace Mines {
 	class Model {
@@ -36,12 +37,21 @@ namespace Mines {
 		void setMines(int x, int y);
 		void tryMove(int x, int y);
 		void tryFlag(int x, int y);
-
 		void reset();
 		void updateTimer();
 		void printMineCounts();
 		void changeDifficulty(int dif);
 		void pauseGame();
+
+		// Board Layout Information and Functions
+		float CellSize = 50.0f;
+		float Left = 20.0f;
+		float Top = 20.0f;
+
+		Rectangle getBoard();
+		Rectangle cellRect(int x, int y);
+		std::optional<Vector2> cellAt(Vector2 point);
+
 	private:
 		void setAdjacentCounts();
 		void gameOver();
