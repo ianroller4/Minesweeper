@@ -11,13 +11,17 @@ namespace Mines {
 		}
 
 		// Print mine counts
-		if (IsKeyPressed(KEY_P)) {
+		if (IsKeyPressed(KEY_T)) {
 			model.printMineCounts();
 		}
 
 		// Check for reset
 		if (IsKeyPressed(KEY_R)) {
 			model.reset();
+		}
+
+		if (IsKeyPressed(KEY_P)) {
+			model.pauseGame();
 		}
 
 

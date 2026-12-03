@@ -50,5 +50,11 @@
     <ClInclude Include="src\controller.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\Difficulties.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Difficulty.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

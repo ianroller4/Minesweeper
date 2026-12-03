@@ -151,6 +151,8 @@
   <ItemGroup>
     <ClInclude Include="src\cell.h" />
     <ClInclude Include="src\controller.h" />
+    <ClInclude Include="src\Difficulties.h" />
+    <ClInclude Include="src\Difficulty.h" />
     <ClInclude Include="src\layout.h" />
     <ClInclude Include="src\model.h" />
     <ClInclude Include="src\view.h" />

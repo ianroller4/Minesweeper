@@ -161,4 +161,13 @@ namespace Mines {
 			std::cout << '\n';
 		}
 	}
+
+	void Model::pauseGame() {
+		if (gameState == GameState::PLAYING) {
+			gameState = GameState::PAUSED;
+		}
+		else if (gameState == GameState::PAUSED) {
+			gameState = GameState::PLAYING;
+		}
+	}
 }

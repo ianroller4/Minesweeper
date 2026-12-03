@@ -38,6 +38,7 @@ namespace Mines {
 		void updateTimer();
 		void printMineCounts();
 		void changeDifficulty(int dif);
+		void pauseGame();
 	private:
 		void setAdjacentCounts();
 		void gameOver();
