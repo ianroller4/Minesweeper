@@ -21,6 +21,6 @@ namespace Mines {
 		void drawSelectionRect(Model& model);
 		void drawLossHighlights(Model& model);
 		void drawGameStats(Model& model);
-		void drawPauseScreen();
+		void drawPauseScreen(Model& model);
 	};
 }

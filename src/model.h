@@ -6,6 +6,7 @@
 #include <iostream>
 #include <array>
 #include <optional>
+#include "Difficulties.h"
 
 namespace Mines {
 	class Model {
@@ -17,6 +18,10 @@ namespace Mines {
 
 		// Game Board
 		std::vector < std::vector<Cell>> board;
+
+		// Difficulty Values
+		enum class DifficultyState { EASY, MEDIUM, HARD };
+		DifficultyState diffState = DifficultyState::EASY;
 
 		// Game stats data
 		int flags = 0; // Count of placed flags
@@ -44,6 +49,11 @@ namespace Mines {
 		void updateTimer();
 		void printMineCounts();
 		void pauseGame();
+
+		// Difficulty Functions
+		void changeToEasy();
+		void changeToMedium();
+		void changeToHard();
 
 		// Board Layout Information and Functions
 		float CellSize = 50.0f;

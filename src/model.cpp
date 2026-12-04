@@ -5,13 +5,30 @@ namespace Mines {
 	/*
 	* initBoard
 	* 
-	* Initializes the game board and fills it with base cells
+	* Initializes the game board and fills it with base cells. Sets board size and mines based on current difficulty level.
 	* 
 	* Parameters: None
 	* 
 	* Return: None
 	*/
 	void Model::initBoard() {
+		switch (diffState) {
+			case DifficultyState::EASY:
+				boardWidth = 9;
+				boardHeight = 9;
+				mines = 10;
+				break;
+			case DifficultyState::MEDIUM:
+				boardWidth = 16;
+				boardHeight = 16;
+				mines = 40;
+				break;
+			case DifficultyState::HARD:
+				boardWidth = 30;
+				boardHeight = 16;
+				mines = 99;
+				break;
+		}
 		Model::board.assign(boardWidth, std::vector<Cell>(boardHeight, { false, Cell::CellState::UNREVEALED }));
 	} 
 
@@ -317,6 +334,21 @@ namespace Mines {
 		else if (gameState == GameState::PAUSED) {
 			gameState = GameState::PLAYING;
 		}
+	}
+
+	void Model::changeToEasy() {
+		diffState = DifficultyState::EASY;
+		reset();
+	}
+
+	void Model::changeToMedium() {
+		diffState = DifficultyState::MEDIUM;
+		reset();
+	}
+
+	void Model::changeToHard() {
+		diffState = DifficultyState::HARD;
+		reset();
 	}
 
 	/*

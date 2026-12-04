@@ -201,7 +201,8 @@ namespace Mines {
 	}
 
 	void View::drawPauseScreen(Model& model) {
-
+		Rectangle board = model.getBoard();
+		DrawRectangleRec(board, DARKGRAY);
 	}
 
 	/*

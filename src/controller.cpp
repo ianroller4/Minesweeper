@@ -24,6 +24,17 @@ namespace Mines {
 			model.pauseGame();
 		}
 
+		if (IsKeyPressed(KEY_ONE)) {
+			model.changeToEasy();
+		}
+
+		if (IsKeyPressed(KEY_TWO)) {
+			model.changeToMedium();
+		}
+
+		if (IsKeyPressed(KEY_THREE)) {
+			model.changeToHard();
+		}
 
 		// Mouse Input
 		if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
