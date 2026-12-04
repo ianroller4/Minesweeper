@@ -13,5 +13,14 @@ namespace Mines {
 		static int windowW();
 
 		static int windowH();
+	private:
+		void drawGameStatus(Model& model, int left, int top, int fontSize);
+		void drawBoard(Model& model);
+		void drawDebugOverlay(Model& model);
+		void drawGridOverlay(Model& model);
+		void drawSelctionRect(Model& model);
+		void drawLossHighlights(Model& model);
+		void drawGameStats(Model& model);
+		void drawPauseScreen();
 	};
 }

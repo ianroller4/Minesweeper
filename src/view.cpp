@@ -131,21 +131,7 @@ namespace Mines {
 		DrawRectangle(windowW() - infoBoxWidth, 0, infoBoxWidth, windowH(), DARKGRAY);
 
 		// Game status
-		if (model.state() == Model::GameState::WON) {
-			DrawText("Won", windowW() - infoBoxWidth, 100, 50, WHITE);
-		}
-		else if (model.state() == Model::GameState::LOST) {
-			DrawText("Lost", windowW() - infoBoxWidth, 100, 50, WHITE);
-		}
-		else if (model.state() == Model::GameState::PAUSED) {
-			DrawText("Paused", windowW() - infoBoxWidth, 100, 50, WHITE);
-		}
-		else if (model.state() == Model::GameState::GAME_START) {
-			DrawText("Click Cell to Start", windowW() - infoBoxWidth, 100, 50, WHITE);
-		}
-		else {
-			DrawText("Playing", windowW() - infoBoxWidth, 100, 50, WHITE);
-		}
+		drawGameStatus(model, windowW() - infoBoxWidth, 100, 50);
 
 		if (model.state() == Model::GameState::LOST) {
 			for (int i = 0; i < model.board.size(); i++) {
@@ -175,6 +161,35 @@ namespace Mines {
 		std::string rightClickStr = "Right Clicks: " + std::to_string(model.rightClicks);
 		DrawText(leftClickStr.c_str(), windowW() - infoBoxWidth, 400, 20, WHITE);
 		DrawText(rightClickStr.c_str(), windowW() - infoBoxWidth, 450, 20, WHITE);
+	}
+
+	/*
+	* drawGameStatus
+	* 
+	* Draws the text to inform the player the current state of the game.
+	* 
+	* Parameters: Model& model, the model instance to check
+	*			  int left, horizontal buffer from left of window
+	*			  int top, vertical buffer from top of window
+	* 
+	* Return: None
+	*/
+	void View::drawGameStatus(Model& model, int left, int top, int fontSize) {
+		if (model.state() == Model::GameState::WON) {
+			DrawText("Won", left, top, fontSize, WHITE);
+		}
+		else if (model.state() == Model::GameState::LOST) {
+			DrawText("Lost", left, top, fontSize, WHITE);
+		}
+		else if (model.state() == Model::GameState::PAUSED) {
+			DrawText("Paused", left, top, fontSize, WHITE);
+		}
+		else if (model.state() == Model::GameState::GAME_START) {
+			DrawText("Click Cell to Start", left, top, fontSize, WHITE);
+		}
+		else {
+			DrawText("Playing", left, top, fontSize, WHITE);
+		}
 	}
 
 	int View::windowW() {
