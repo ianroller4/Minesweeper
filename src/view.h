@@ -18,7 +18,7 @@ namespace Mines {
 		void drawBoard(Model& model);
 		void drawDebugOverlay(Model& model);
 		void drawGridOverlay(Model& model);
-		void drawSelctionRect(Model& model);
+		void drawSelectionRect(Model& model);
 		void drawLossHighlights(Model& model);
 		void drawGameStats(Model& model);
 		void drawPauseScreen();

@@ -6,74 +6,71 @@ namespace Mines {
 
 		// Draw Play Area
 		// Draw Cells based on status
+		drawBoard(model);
+
+		// Debug Overlay
+		if (model.debug) {
+			drawDebugOverlay(model);
+		}
+
+		// Draw Grid Overlay
+		drawGridOverlay(model);
+
+		// Draw Selection Rect
+		drawSelectionRect(model);
+
+		// Draw Info Box
+		int infoBoxWidth = windowW() / 3;
+		DrawRectangle(windowW() - infoBoxWidth, 0, infoBoxWidth, windowH(), DARKGRAY);
+
+		// Game status
+		drawGameStatus(model, windowW() - infoBoxWidth, 100, 50);
+
+		if (model.state() == Model::GameState::LOST) {
+			drawLossHighlights(model);
+		}
+
+		// Mine counter
+		int mineCount = model.mines - model.flags;
+		std::string mineCountStr = "Mines: " + std::to_string(mineCount);
+		DrawText(mineCountStr.c_str(), windowW() - infoBoxWidth, 200, 50, WHITE);
+
+		// Draw Timer
+		int time = (int)model.timer;
+		std::string timerStr = "Time: " + std::to_string(time);
+		DrawText(timerStr.c_str(), windowW() - infoBoxWidth, 300, 50, WHITE);
+
+		// Draw Click Counts
+		std::string leftClickStr = "Left Clicks: " + std::to_string(model.leftClicks);
+		std::string rightClickStr = "Right Clicks: " + std::to_string(model.rightClicks);
+		DrawText(leftClickStr.c_str(), windowW() - infoBoxWidth, 400, 20, WHITE);
+		DrawText(rightClickStr.c_str(), windowW() - infoBoxWidth, 450, 20, WHITE);
+
+		if (model.state() == Model::GameState::PAUSED) {
+			drawPauseScreen(model);
+		}
+	}
+
+	/* 
+	* drawBoard
+	* 
+	* Draws the game board cells based on cell state.
+	* 
+	* Parameters: Model& model, the model instance to check
+	* 
+	* Return: None
+	*/
+	void View::drawBoard(Model& model) {
 		for (int i = 0; i < model.board.size(); i++) {
 			for (int j = 0; j < model.board[i].size(); j++) {
 				Rectangle r = model.cellRect(i, j);
 				switch (model.board[i][j].state) {
-					case Cell::CellState::UNREVEALED:
-						DrawRectangleRec(r, BLUE);
-						break;
-					case Cell::CellState::REVEALED:
-						DrawRectangleRec(r, GRAY);
-						if (!model.board[i][j].isMine) {
-							int mineNum = model.board[i][j].adjacentMines;
-							Color numCol = WHITE;
-							if (mineNum > 0) {
-								switch (mineNum) {
-									case 1:
-										numCol = SKYBLUE;
-										break;
-									case 2:
-										numCol = GREEN;
-										break;
-									case 3:
-										numCol = RED;
-										break;
-									case 4:
-										numCol = DARKBLUE;
-										break;
-									case 5:
-										numCol = BROWN;
-										break;
-									case 6:
-										numCol = BLUE;
-										break;
-									case 7:
-										numCol = BLACK;
-										break;
-									case 8:
-										numCol = GRAY;
-										break;
-								}
-								DrawText(std::to_string(mineNum).c_str(), r.x + r.width / 2, r.y, 50, numCol);
-							}
-						}
-						else {
-							DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, RED);
-						}
-						break;
-					case Cell::CellState::FLAGGED:
-						DrawRectangleRec(r, BLUE);
-						DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, ORANGE);
-						break;
-					case Cell::CellState::QUESTION:
-						DrawRectangleRec(r, BLUE);
-						DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, BLACK);
-						break;
-				}
-
-			}
-		}
-
-		// Debug Overlay
-		if (model.debug) {
-			for (int i = 0; i < model.board.size(); i++) {
-				for (int j = 0; j < model.board[i].size(); j++) {
-					Rectangle r = model.cellRect(i, j);
-					if (model.board[i][j].isMine) {
-						DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, RED);
-					}
-					else {
+				case Cell::CellState::UNREVEALED:
+					DrawRectangleRec(r, BLUE);
+					break;
+				case Cell::CellState::REVEALED:
+					DrawRectangleRec(r, GRAY);
+					if (!model.board[i][j].isMine) {
 						int mineNum = model.board[i][j].adjacentMines;
 						Color numCol = WHITE;
 						if (mineNum > 0) {
@@ -106,61 +103,105 @@ namespace Mines {
 							DrawText(std::to_string(mineNum).c_str(), r.x + r.width / 2, r.y, 50, numCol);
 						}
 					}
+					else {
+						DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, RED);
+					}
+					break;
+				case Cell::CellState::FLAGGED:
+					DrawRectangleRec(r, BLUE);
+					DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, ORANGE);
+					break;
+				case Cell::CellState::QUESTION:
+					DrawRectangleRec(r, BLUE);
+					DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, BLACK);
+					break;
+				}
+
+			}
+		}
+	}
+
+	void View::drawDebugOverlay(Model& model) {
+		for (int i = 0; i < model.board.size(); i++) {
+			for (int j = 0; j < model.board[i].size(); j++) {
+				Rectangle r = model.cellRect(i, j);
+				if (model.board[i][j].isMine) {
+					DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, RED);
+				}
+				else {
+					int mineNum = model.board[i][j].adjacentMines;
+					Color numCol = WHITE;
+					if (mineNum > 0) {
+						switch (mineNum) {
+						case 1:
+							numCol = SKYBLUE;
+							break;
+						case 2:
+							numCol = GREEN;
+							break;
+						case 3:
+							numCol = RED;
+							break;
+						case 4:
+							numCol = DARKBLUE;
+							break;
+						case 5:
+							numCol = BROWN;
+							break;
+						case 6:
+							numCol = BLUE;
+							break;
+						case 7:
+							numCol = BLACK;
+							break;
+						case 8:
+							numCol = GRAY;
+							break;
+						}
+						DrawText(std::to_string(mineNum).c_str(), r.x + r.width / 2, r.y, 50, numCol);
+					}
 				}
 			}
 		}
+	}
 
-		// Draw Grid Overlay
+	void View::drawGridOverlay(Model& model) {
 		for (int i = 0; i < model.board.size(); i++) {
 			for (int j = 0; j < model.board[i].size(); j++) {
 				Rectangle r = model.cellRect(i, j);
 				DrawRectangleLinesEx(r, 1, BLACK);
 			}
 		}
+	}
 
-		// Draw Selection Rect
+	void View::drawSelectionRect(Model& model) {
 		Vector2 mp = GetMousePosition();
 		std::optional<Vector2> optCoor = model.cellAt(mp);
 		if (optCoor != std::nullopt) {
 			Vector2 coor = optCoor.value();
 			DrawRectangleLinesEx(model.cellRect(coor.x, coor.y), 4, YELLOW);
 		}
+	}
 
-		// Draw Info Box
-		int infoBoxWidth = windowW() / 3;
-		DrawRectangle(windowW() - infoBoxWidth, 0, infoBoxWidth, windowH(), DARKGRAY);
-
-		// Game status
-		drawGameStatus(model, windowW() - infoBoxWidth, 100, 50);
-
-		if (model.state() == Model::GameState::LOST) {
-			for (int i = 0; i < model.board.size(); i++) {
-				for (int j = 0; j < model.board[i].size(); j++) {
-					if (!model.board[i][j].isMine && model.board[i][j].state == Cell::CellState::FLAGGED) {
-						Rectangle r = model.cellRect(i, j);
-						DrawRectangleLinesEx(r, 4, GREEN);
-					}
+	void View::drawLossHighlights(Model& model) {
+		for (int i = 0; i < model.board.size(); i++) {
+			for (int j = 0; j < model.board[i].size(); j++) {
+				if (!model.board[i][j].isMine && model.board[i][j].state == Cell::CellState::FLAGGED) {
+					Rectangle r = model.cellRect(i, j);
+					DrawRectangleLinesEx(r, 4, GREEN);
 				}
 			}
-			Rectangle r = model.cellRect(model.gameLostX, model.gameLostY);
-			DrawRectangleLinesEx(r, 4, GREEN);
 		}
+		Rectangle r = model.cellRect(model.gameLostX, model.gameLostY);
+		DrawRectangleLinesEx(r, 4, GREEN);
+	}
 
-		// Mine counter
-		int mineCount = model.mines - model.flags;
-		std::string mineCountStr = "Mines: " + std::to_string(mineCount);
-		DrawText(mineCountStr.c_str(), windowW() - infoBoxWidth, 200, 50, WHITE);
+	void View::drawGameStats(Model& model) {
 
-		// Draw Timer
-		int time = (int)model.timer;
-		std::string timerStr = "Time: " + std::to_string(time);
-		DrawText(timerStr.c_str(), windowW() - infoBoxWidth, 300, 50, WHITE);
+	}
 
-		// Draw Click Counts
-		std::string leftClickStr = "Left Clicks: " + std::to_string(model.leftClicks);
-		std::string rightClickStr = "Right Clicks: " + std::to_string(model.rightClicks);
-		DrawText(leftClickStr.c_str(), windowW() - infoBoxWidth, 400, 20, WHITE);
-		DrawText(rightClickStr.c_str(), windowW() - infoBoxWidth, 450, 20, WHITE);
+	void View::drawPauseScreen(Model& model) {
+
 	}
 
 	/*
