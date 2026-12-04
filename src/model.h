@@ -49,7 +49,7 @@ namespace Mines {
 		void updateTimer();
 		void printMineCounts();
 		void pauseGame();
-		void chord();
+		void chord(int x, int y);
 
 		// Difficulty Functions
 		void changeToEasy();

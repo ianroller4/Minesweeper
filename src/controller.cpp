@@ -51,5 +51,12 @@ namespace Mines {
 				model.tryFlag(coor.x, coor.y);
 			}
 		}
+		else if (IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE)) {
+			std::optional<Vector2> optCoor = model.cellAt(GetMousePosition());
+			if (optCoor != std::nullopt) {
+				Vector2 coor = optCoor.value();
+				model.chord(coor.x, coor.y);
+			}
+		}
 	}
 }

@@ -367,8 +367,10 @@ namespace Mines {
 	* Return: None
 	*/
 	void Model::zeroCascade(int x, int y) {
+		// Loop through surrounding cells
 		for (int r : {-1, 0, 1}) {
 			for (int c : {-1, 0, 1}) {
+				// Skip if center cell
 				if (r == 0 && c == 0) {
 					continue;
 				}
@@ -376,11 +378,80 @@ namespace Mines {
 				int i = r + x;
 				int j = c + y;
 
+				// Check if on board
 				if (i >= 0 && i < boardWidth && j >= 0 && j < boardHeight) {
+					// Check if not revealed yet
 					if (board[i][j].state == Cell::CellState::UNREVEALED) {
 						board[i][j].state = Cell::CellState::REVEALED;
+						// Check if mine count is 0
 						if (board[i][j].adjacentMines == 0) {
-							zeroCascade(i, j);
+							zeroCascade(i, j); // Recursive call on this new cell
+						}
+					}
+				}
+			}
+		}
+	}
+
+	/*
+	* chord
+	* 
+	* Reveal unflagged cells around (x, y) if number of
+	* surrounding cells is equal to flag count.
+	* 
+	* Parameters: int x, x coordinate of cell to look at
+	*			  int y, y coordinate of cell to look at
+	* 
+	* Return: None
+	*/
+	void Model::chord(int x, int y) {
+		int flagCount = 0;
+
+		// Loop through surrounding cells to count flags
+		for (int r : {-1, 0, 1}) {
+			for (int c : {-1, 0, 1}) {
+				// Skip if center cell
+				if (r == 0 && c == 0) {
+					continue;
+				}
+
+				int i = r + x;
+				int j = c + y;
+
+				// Check if on board
+				if (i >= 0 && i < boardWidth && j >= 0 && j < boardHeight) {
+					// Check if not revealed yet
+					if (board[i][j].state == Cell::CellState::FLAGGED) {
+						flagCount++;
+					}
+				}
+			}
+		}
+
+		// Check if flag count is equal to the number of adjacent mines
+		if (flagCount == board[x][y].adjacentMines) {
+			// Loop through and reveal cells
+			for (int r : {-1, 0, 1}) {
+				for (int c : {-1, 0, 1}) {
+					// Skip if center cell
+					if (r == 0 && c == 0) {
+						continue;
+					}
+
+					int i = r + x;
+					int j = c + y;
+
+					// Check if on board
+					if (i >= 0 && i < boardWidth && j >= 0 && j < boardHeight) {
+						if (board[i][j].state != Cell::CellState::FLAGGED) {
+							board[i][j].state = Cell::CellState::REVEALED;
+							if (board[i][j].isMine) {
+								// Record coordinates of revealed cell that lost the game
+								gameLostX = i;
+								gameLostY = j;
+								// Call gameOver to end the game
+								gameOver();
+							}
 						}
 					}
 				}
