@@ -49,6 +49,7 @@ namespace Mines {
 		void updateTimer();
 		void printMineCounts();
 		void pauseGame();
+		void chord();
 
 		// Difficulty Functions
 		void changeToEasy();
@@ -69,5 +70,6 @@ namespace Mines {
 		void gameOver();
 		void winCheck();
 		void win();
+		void zeroCascade(int x, int y);
 	};
 }

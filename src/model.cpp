@@ -139,6 +139,9 @@ namespace Mines {
 					// Call gameOver to end the game
 					gameOver();
 				}
+				else if (board[x][y].adjacentMines == 0) {
+					zeroCascade(x, y);
+				}
 			}
 			// After revealing if gameState is still PLAYING, check for win
 			if (gameState == GameState::PLAYING) {
@@ -349,6 +352,40 @@ namespace Mines {
 	void Model::changeToHard() {
 		diffState = DifficultyState::HARD;
 		reset();
+	}
+
+	/*
+	* zeroCascade
+	* 
+	* Loop through cells surrounding (x, y) and reveals them if not revealed.
+	* If a cell that is revealed has zero adjacent mines then call zeroCascade on
+	* that cell.
+	* 
+	* Parameters: int x, x coordinate of cell to zero cascade on
+	*			  int y, y coordinate of cell to zero cascade on
+	* 
+	* Return: None
+	*/
+	void Model::zeroCascade(int x, int y) {
+		for (int r : {-1, 0, 1}) {
+			for (int c : {-1, 0, 1}) {
+				if (r == 0 && c == 0) {
+					continue;
+				}
+
+				int i = r + x;
+				int j = c + y;
+
+				if (i >= 0 && i < boardWidth && j >= 0 && j < boardHeight) {
+					if (board[i][j].state == Cell::CellState::UNREVEALED) {
+						board[i][j].state = Cell::CellState::REVEALED;
+						if (board[i][j].adjacentMines == 0) {
+							zeroCascade(i, j);
+						}
+					}
+				}
+			}
+		}
 	}
 
 	/*
