@@ -14,7 +14,7 @@ namespace Mines {
 
 		static int windowH();
 	private:
-		void drawGameStatus(Model& model, int left, int top, int fontSize);
+		void drawGameStatus(Model& model, Rectangle menuBoard, int fontSize);
 		void drawBoard(Model& model);
 		void drawDebugOverlay(Model& model);
 		void drawGridOverlay(Model& model);

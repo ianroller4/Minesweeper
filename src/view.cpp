@@ -21,10 +21,6 @@ namespace Mines {
 
 		drawGameStats(model);
 
-		//// Draw Info Box
-		//int infoBoxWidth = windowW() / 3;
-		//DrawRectangle(windowW() - infoBoxWidth, 0, infoBoxWidth, windowH(), DARKGRAY);
-
 		//// Game status
 		//drawGameStatus(model, windowW() - infoBoxWidth, 100, 50);
 
@@ -48,9 +44,29 @@ namespace Mines {
 		//DrawText(leftClickStr.c_str(), windowW() - infoBoxWidth, 400, 20, WHITE);
 		//DrawText(rightClickStr.c_str(), windowW() - infoBoxWidth, 450, 20, WHITE);
 
-		//if (model.state() == Model::GameState::PAUSED) {
-		//	drawPauseScreen(model);
-		//}
+		if (model.state() == Model::GameState::PAUSED) {
+			drawPauseScreen(model);
+		}
+	}
+
+	void View::drawGameStats(Model& model) {
+		// Define Menu Board Sizes
+		Rectangle topBoard = { 0, 0, windowW(), windowH() / 4 };
+		Rectangle leftSideBoard = { 0, windowH() / 4, windowW() / 8, 3 * windowH() / 4 };
+		Rectangle rightSideBoard = { 7 * windowW() / 8, windowH() / 4, windowW() / 8, 3 * windowH() / 4 };
+
+		// Draw Menu Boards
+		DrawRectangleRec(topBoard, DARKGRAY);
+		DrawRectangleRec(leftSideBoard, DARKGRAY);
+		DrawRectangleRec(rightSideBoard, DARKGRAY);
+
+		// Draw Game Status
+		drawGameStatus(model, topBoard, 100);
+		// Draw Mine Count
+
+		// Draw Timer
+
+		// Draw game stats
 	}
 
 	/* 
@@ -198,18 +214,6 @@ namespace Mines {
 		DrawRectangleLinesEx(r, 4, GREEN);
 	}
 
-	void View::drawGameStats(Model& model) {
-		// Define Menu Board Sizes
-		Rectangle topBoard = { 0, 0, windowW(), windowH() / 4 };
-		Rectangle leftSideBoard = { 0, windowH() / 4, windowW() / 8, 3 * windowH() / 4 };
-		Rectangle rightSideBoard = { 7 * windowW() / 8, windowH() / 4, windowW() / 8, 3 * windowH() / 4};
-
-		// Draw Menu Boards
-		DrawRectangleRec(topBoard, DARKGRAY);
-		DrawRectangleRec(leftSideBoard, DARKGRAY);
-		DrawRectangleRec(rightSideBoard, DARKGRAY);
-	}
-
 	void View::drawPauseScreen(Model& model) {
 		Rectangle board = model.getBoard();
 		DrawRectangleRec(board, DARKGRAY);
@@ -226,22 +230,39 @@ namespace Mines {
 	* 
 	* Return: None
 	*/
-	void View::drawGameStatus(Model& model, int left, int top, int fontSize) {
+	void View::drawGameStatus(Model& model, Rectangle menuBoard, int fontSize) {
+		int top = (menuBoard.height - fontSize) / 2;
 		if (model.state() == Model::GameState::WON) {
-			DrawText("Won", left, top, fontSize, WHITE);
+			const char* text = "YOU WON";
+			int textWidth = MeasureText(text, fontSize);
+			int left = (menuBoard.width - textWidth) / 2;
+			DrawText(text, left, top, fontSize, WHITE);
 		}
 		else if (model.state() == Model::GameState::LOST) {
-			DrawText("Lost", left, top, fontSize, WHITE);
+			const char* text = "YOU LOST";
+			int textWidth = MeasureText(text, fontSize);
+			int left = (menuBoard.width - textWidth) / 2;
+			DrawText(text, left, top, fontSize, WHITE);
 		}
 		else if (model.state() == Model::GameState::PAUSED) {
-			DrawText("Paused", left, top, fontSize, WHITE);
+			const char* text = "GAME PAUSED";
+			int textWidth = MeasureText(text, fontSize);
+			int left = (menuBoard.width - textWidth) / 2;
+			DrawText(text, left, top, fontSize, WHITE);
 		}
 		else if (model.state() == Model::GameState::GAME_START) {
-			DrawText("Click Cell to Start", left, top, fontSize, WHITE);
+			const char* text = "CLICK CELL TO START";
+			int textWidth = MeasureText(text, fontSize);
+			int left = (menuBoard.width - textWidth) / 2;
+			DrawText(text, left, top, fontSize, WHITE);
 		}
 		else {
-			DrawText("Playing", left, top, fontSize, WHITE);
+			const char* text = "PLAYING";
+			int textWidth = MeasureText(text, fontSize);
+			int left = (menuBoard.width - textWidth) / 2;
+			DrawText(text, left, top, fontSize, WHITE);
 		}
+		
 	}
 
 	int View::windowW() {

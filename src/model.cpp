@@ -455,6 +455,9 @@ namespace Mines {
 								// Call gameOver to end the game
 								gameOver();
 							}
+							else if (board[i][j].adjacentMines == 0) {
+								zeroCascade(i, j);
+							}
 						}
 					}
 				}
