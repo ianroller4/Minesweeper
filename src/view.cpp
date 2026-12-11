@@ -1,6 +1,16 @@
 #include "view.h"
 
 namespace Mines {
+	/*
+	* draw
+	* 
+	* Main draw function that calls all other functions to
+	* draw and visualize game state to player.
+	* 
+	* Parameters: Model& model, the model instance to check
+	* 
+	* Return: None
+	*/
 	void View::draw(Model& model) {
 		ClearBackground(LIGHTGRAY);
 
@@ -36,6 +46,15 @@ namespace Mines {
 		}
 	}
 
+	/*
+	* drawGameStats
+	*
+	* Draws game information (status and game stats) and menu boards
+	*
+	* Parameters: Model& model, the model instance to check
+	*
+	* Return: None
+	*/
 	void View::drawGameStats(Model& model) {
 		// Define Menu Board Sizes
 		Rectangle topBoard = { 0, 0, windowW(), windowH() / 4 };
@@ -143,14 +162,26 @@ namespace Mines {
 		}
 	}
 
+	/*
+	* drawDebugOverlay
+	*
+	* Draws cell data on top of board so that the values can be seen regardless of if the cell
+	* is revealed.
+	*
+	* Parameters: Model& model, the model instance to check
+	*
+	* Return: None
+	*/
 	void View::drawDebugOverlay(Model& model) {
+		// Loop through board
 		for (int i = 0; i < model.board.size(); i++) {
 			for (int j = 0; j < model.board[i].size(); j++) {
 				Rectangle r = model.cellRect(i, j);
+				// If mine draw mine
 				if (model.board[i][j].isMine) {
 					DrawCircle(r.x + r.width / 2, r.y + r.height / 2, r.width / 3, RED);
 				}
-				else {
+				else { // Otherwise draw mine count
 					int mineNum = model.board[i][j].adjacentMines;
 					Color numCol = WHITE;
 					if (mineNum > 0) {
@@ -187,6 +218,15 @@ namespace Mines {
 		}
 	}
 
+	/*
+	* drawGridOverlay
+	*
+	* Draws rectangle lines to visually separate cells
+	*
+	* Parameters: Model& model, the model instance to check
+	*
+	* Return: None
+	*/
 	void View::drawGridOverlay(Model& model) {
 		for (int i = 0; i < model.board.size(); i++) {
 			for (int j = 0; j < model.board[i].size(); j++) {
@@ -196,16 +236,37 @@ namespace Mines {
 		}
 	}
 
+	/*
+	* drawSelectionRect
+	*
+	* Draws a hollow rectangle around cell that mouse is hovering over
+	*
+	* Parameters: Model& model, the model instance to check
+	*
+	* Return: None
+	*/
 	void View::drawSelectionRect(Model& model) {
 		Vector2 mp = GetMousePosition();
+		// Determine if mouse is on board and if so what cell it is at
 		std::optional<Vector2> optCoor = model.cellAt(mp);
 		if (optCoor != std::nullopt) {
+			// Draw rectangle at cell
 			Vector2 coor = optCoor.value();
 			DrawRectangleLinesEx(model.cellRect(coor.x, coor.y), 4, YELLOW);
 		}
 	}
 
+	/*
+	* drawLossHighlights
+	*
+	* Highlights the mine that lost the game and any incorrectly placed flags on game over
+	*
+	* Parameters: Model& model, the model instance to check
+	*
+	* Return: None
+	*/
 	void View::drawLossHighlights(Model& model) {
+		// Loop through boards to find incorrectly placed flags
 		for (int i = 0; i < model.board.size(); i++) {
 			for (int j = 0; j < model.board[i].size(); j++) {
 				if (!model.board[i][j].isMine && model.board[i][j].state == Cell::CellState::FLAGGED) {
@@ -214,10 +275,21 @@ namespace Mines {
 				}
 			}
 		}
+
+		// Highlight mine that lost the game
 		Rectangle r = model.cellRect(model.gameLostX, model.gameLostY);
 		DrawRectangleLinesEx(r, 4, GREEN);
 	}
 
+	/*
+	* drawPauseScreen
+	* 
+	* Draws a rectangle to cover the playing board.
+	* 
+	* Parameters: Model& model, the model instance to check
+	* 
+	* Return: None
+	*/
 	void View::drawPauseScreen(Model& model) {
 		Rectangle board = model.getBoard();
 		DrawRectangleRec(board, DARKGRAY);
@@ -235,12 +307,13 @@ namespace Mines {
 	* Return: None
 	*/
 	void View::drawGameStatus(Model& model, Rectangle menuBoard, int fontSize) {
+		// Determine top buffer based on font size
 		int top = (menuBoard.height - fontSize) / 2;
 		if (model.state() == Model::GameState::WON) {
-			const char* text = "YOU WON";
-			int textWidth = MeasureText(text, fontSize);
-			int left = (menuBoard.width - textWidth) / 2;
-			DrawText(text, left, top, fontSize, WHITE);
+			const char* text = "YOU WON"; // Create text
+			int textWidth = MeasureText(text, fontSize); // Get width of text
+			int left = (menuBoard.width - textWidth) / 2; // Determine left buffer to center text
+			DrawText(text, left, top, fontSize, WHITE); // Draw text
 		}
 		else if (model.state() == Model::GameState::LOST) {
 			const char* text = "YOU LOST";
@@ -269,10 +342,28 @@ namespace Mines {
 		
 	}
 
+	/*
+	* windowW
+	*
+	* Returns the width value of the board
+	*
+	* Parameters: None
+	*
+	* Return: int, width value
+	*/
 	int View::windowW() {
 		return 1920;
 	}
 
+	/*
+	* windowH
+	*
+	* Returns the height value of the board
+	*
+	* Parameters: None
+	*
+	* Return: int, height value
+	*/
 	int View::windowH() {
 		return 1080;
 	}
