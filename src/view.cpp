@@ -21,22 +21,9 @@ namespace Mines {
 
 		drawGameStats(model);
 
-		//// Game status
-		//drawGameStatus(model, windowW() - infoBoxWidth, 100, 50);
-
-		//if (model.state() == Model::GameState::LOST) {
-		//	drawLossHighlights(model);
-		//}
-
-		//// Mine counter
-		//int mineCount = model.mines - model.flags;
-		//std::string mineCountStr = "Mines: " + std::to_string(mineCount);
-		//DrawText(mineCountStr.c_str(), windowW() - infoBoxWidth, 200, 50, WHITE);
-
-		//// Draw Timer
-		//int time = (int)model.timer;
-		//std::string timerStr = "Time: " + std::to_string(time);
-		//DrawText(timerStr.c_str(), windowW() - infoBoxWidth, 300, 50, WHITE);
+		if (model.state() == Model::GameState::LOST) {
+			drawLossHighlights(model);
+		}
 
 		//// Draw Click Counts
 		//std::string leftClickStr = "Left Clicks: " + std::to_string(model.leftClicks);
@@ -62,11 +49,22 @@ namespace Mines {
 
 		// Draw Game Status
 		drawGameStatus(model, topBoard, 100);
+
 		// Draw Mine Count
+		int mineCount = model.mines - model.flags;
+		std::string mineCountStr = "Mines: " + std::to_string(mineCount);
+		DrawText(mineCountStr.c_str(), leftSideBoard.width / 30, leftSideBoard.y + leftSideBoard.height / 10, 50, WHITE);
 
 		// Draw Timer
+		int time = (int)model.timer;
+		std::string timerStr = "Time: " + std::to_string(time);
+		DrawText(timerStr.c_str(), leftSideBoard.width / 30, leftSideBoard.y + 3 * leftSideBoard.height / 10, 50, WHITE);
 
 		// Draw game stats
+		std::string leftClickStr = "Left Clicks: " + std::to_string(model.leftClicks);
+		std::string rightClickStr = "Right Clicks: " + std::to_string(model.rightClicks);
+		DrawText(leftClickStr.c_str(), rightSideBoard.x + rightSideBoard.width / 30, rightSideBoard.y + rightSideBoard.height / 10, 25, WHITE);
+		DrawText(rightClickStr.c_str(), rightSideBoard.x + rightSideBoard.width / 30, rightSideBoard.y + 3 * rightSideBoard.height / 10, 25, WHITE);
 	}
 
 	/* 
