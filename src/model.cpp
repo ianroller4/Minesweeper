@@ -394,6 +394,10 @@ namespace Mines {
 				}
 			}
 		}
+		// After revealing if gameState is still PLAYING, check for win
+		if (gameState == GameState::PLAYING) {
+			winCheck();
+		}
 	}
 
 	/*
@@ -446,7 +450,7 @@ namespace Mines {
 
 					// Check if on board
 					if (i >= 0 && i < boardWidth && j >= 0 && j < boardHeight) {
-						if (board[i][j].state != Cell::CellState::FLAGGED) {
+						if (board[i][j].state == Cell::CellState::UNREVEALED) {
 							board[i][j].state = Cell::CellState::REVEALED;
 							revealedCells++;
 							if (board[i][j].isMine) {
@@ -469,6 +473,10 @@ namespace Mines {
 		}
 		else {
 			wastedChords++;
+		}
+		// After revealing if gameState is still PLAYING, check for win
+		if (gameState == GameState::PLAYING) {
+			winCheck();
 		}
 	}
 

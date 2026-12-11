@@ -60,11 +60,17 @@ namespace Mines {
 		std::string timerStr = "Time: " + std::to_string(time);
 		DrawText(timerStr.c_str(), leftSideBoard.width / 30, leftSideBoard.y + 3 * leftSideBoard.height / 10, 50, WHITE);
 
-		// Draw game stats
+		// Draw Click Counts
 		std::string leftClickStr = "Left Clicks: " + std::to_string(model.leftClicks);
 		std::string rightClickStr = "Right Clicks: " + std::to_string(model.rightClicks);
 		DrawText(leftClickStr.c_str(), rightSideBoard.x + rightSideBoard.width / 30, rightSideBoard.y + rightSideBoard.height / 10, 25, WHITE);
 		DrawText(rightClickStr.c_str(), rightSideBoard.x + rightSideBoard.width / 30, rightSideBoard.y + 3 * rightSideBoard.height / 10, 25, WHITE);
+
+		// Draw Chord Stats
+		std::string usefulChordsStr = "Useful Chords: " + std::to_string(model.usefulChords);
+		std::string wastedChordsStr = "Useful Chords: " + std::to_string(model.wastedChords);
+		DrawText(usefulChordsStr.c_str(), rightSideBoard.x + rightSideBoard.width / 30, rightSideBoard.y + 5 *rightSideBoard.height / 10, 25, WHITE);
+		DrawText(wastedChordsStr.c_str(), rightSideBoard.x + rightSideBoard.width / 30, rightSideBoard.y + 7 * rightSideBoard.height / 10, 25, WHITE);
 	}
 
 	/* 
