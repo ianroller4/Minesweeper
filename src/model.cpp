@@ -29,6 +29,9 @@ namespace Mines {
 				mines = 99;
 				break;
 		}
+		Top = View::windowH() / 4 + View::windowH() / 20;
+		CellSize = (3 * View::windowH() / 4) / boardHeight * 0.9;
+		Left = (View::windowW() - CellSize * boardWidth) / 2;
 		Model::board.assign(boardWidth, std::vector<Cell>(boardHeight, { false, Cell::CellState::UNREVEALED }));
 	} 
 

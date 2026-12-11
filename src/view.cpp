@@ -19,36 +19,38 @@ namespace Mines {
 		// Draw Selection Rect
 		drawSelectionRect(model);
 
-		// Draw Info Box
-		int infoBoxWidth = windowW() / 3;
-		DrawRectangle(windowW() - infoBoxWidth, 0, infoBoxWidth, windowH(), DARKGRAY);
+		drawGameStats(model);
 
-		// Game status
-		drawGameStatus(model, windowW() - infoBoxWidth, 100, 50);
+		//// Draw Info Box
+		//int infoBoxWidth = windowW() / 3;
+		//DrawRectangle(windowW() - infoBoxWidth, 0, infoBoxWidth, windowH(), DARKGRAY);
 
-		if (model.state() == Model::GameState::LOST) {
-			drawLossHighlights(model);
-		}
+		//// Game status
+		//drawGameStatus(model, windowW() - infoBoxWidth, 100, 50);
 
-		// Mine counter
-		int mineCount = model.mines - model.flags;
-		std::string mineCountStr = "Mines: " + std::to_string(mineCount);
-		DrawText(mineCountStr.c_str(), windowW() - infoBoxWidth, 200, 50, WHITE);
+		//if (model.state() == Model::GameState::LOST) {
+		//	drawLossHighlights(model);
+		//}
 
-		// Draw Timer
-		int time = (int)model.timer;
-		std::string timerStr = "Time: " + std::to_string(time);
-		DrawText(timerStr.c_str(), windowW() - infoBoxWidth, 300, 50, WHITE);
+		//// Mine counter
+		//int mineCount = model.mines - model.flags;
+		//std::string mineCountStr = "Mines: " + std::to_string(mineCount);
+		//DrawText(mineCountStr.c_str(), windowW() - infoBoxWidth, 200, 50, WHITE);
 
-		// Draw Click Counts
-		std::string leftClickStr = "Left Clicks: " + std::to_string(model.leftClicks);
-		std::string rightClickStr = "Right Clicks: " + std::to_string(model.rightClicks);
-		DrawText(leftClickStr.c_str(), windowW() - infoBoxWidth, 400, 20, WHITE);
-		DrawText(rightClickStr.c_str(), windowW() - infoBoxWidth, 450, 20, WHITE);
+		//// Draw Timer
+		//int time = (int)model.timer;
+		//std::string timerStr = "Time: " + std::to_string(time);
+		//DrawText(timerStr.c_str(), windowW() - infoBoxWidth, 300, 50, WHITE);
 
-		if (model.state() == Model::GameState::PAUSED) {
-			drawPauseScreen(model);
-		}
+		//// Draw Click Counts
+		//std::string leftClickStr = "Left Clicks: " + std::to_string(model.leftClicks);
+		//std::string rightClickStr = "Right Clicks: " + std::to_string(model.rightClicks);
+		//DrawText(leftClickStr.c_str(), windowW() - infoBoxWidth, 400, 20, WHITE);
+		//DrawText(rightClickStr.c_str(), windowW() - infoBoxWidth, 450, 20, WHITE);
+
+		//if (model.state() == Model::GameState::PAUSED) {
+		//	drawPauseScreen(model);
+		//}
 	}
 
 	/* 
@@ -197,7 +199,15 @@ namespace Mines {
 	}
 
 	void View::drawGameStats(Model& model) {
+		// Define Menu Board Sizes
+		Rectangle topBoard = { 0, 0, windowW(), windowH() / 4 };
+		Rectangle leftSideBoard = { 0, windowH() / 4, windowW() / 8, 3 * windowH() / 4 };
+		Rectangle rightSideBoard = { 7 * windowW() / 8, windowH() / 4, windowW() / 8, 3 * windowH() / 4};
 
+		// Draw Menu Boards
+		DrawRectangleRec(topBoard, DARKGRAY);
+		DrawRectangleRec(leftSideBoard, DARKGRAY);
+		DrawRectangleRec(rightSideBoard, DARKGRAY);
 	}
 
 	void View::drawPauseScreen(Model& model) {

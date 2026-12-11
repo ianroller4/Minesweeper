@@ -7,6 +7,7 @@
 #include <array>
 #include <optional>
 #include "Difficulties.h"
+#include "view.h"
 
 namespace Mines {
 	class Model {
