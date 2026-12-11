@@ -430,7 +430,7 @@ namespace Mines {
 				}
 			}
 		}
-
+		int revealedCells = 0;
 		// Check if flag count is equal to the number of adjacent mines
 		if (flagCount == board[x][y].adjacentMines) {
 			// Loop through and reveal cells
@@ -448,6 +448,7 @@ namespace Mines {
 					if (i >= 0 && i < boardWidth && j >= 0 && j < boardHeight) {
 						if (board[i][j].state != Cell::CellState::FLAGGED) {
 							board[i][j].state = Cell::CellState::REVEALED;
+							revealedCells++;
 							if (board[i][j].isMine) {
 								// Record coordinates of revealed cell that lost the game
 								gameLostX = i;
@@ -462,6 +463,12 @@ namespace Mines {
 					}
 				}
 			}
+		}
+		if (revealedCells > 0) {
+			usefulChords++;
+		}
+		else {
+			wastedChords++;
 		}
 	}
 

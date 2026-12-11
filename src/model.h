@@ -32,6 +32,8 @@ namespace Mines {
 		int gameLostX; // X coordinate of mine that lost the game
 		int gameLostY; // Y coordinate of mine that lost the game
 		bool firstClick = true; // Whether or not the player has done their first move
+		int usefulChords = 0;
+		int wastedChords = 0;
 
 		// Debug Mode
 		bool debug = false; 
