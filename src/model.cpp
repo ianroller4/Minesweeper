@@ -524,7 +524,7 @@ namespace Mines {
 				for (int j = 0; j < boardHeight; j++) {
 					// Return if mouse is colliding with the current cells rect
 					if (CheckCollisionPointRec(point, cellRect(i, j))) {
-						Vector2 coor = { i, j };
+						Vector2 coor = { static_cast<float>(i), static_cast<float>(j) };
 						return coor;
 					}
 				}

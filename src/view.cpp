@@ -57,9 +57,9 @@ namespace Mines {
 	*/
 	void View::drawGameStats(Model& model) {
 		// Define Menu Board Sizes
-		Rectangle topBoard = { 0, 0, windowW(), windowH() / 4 };
-		Rectangle leftSideBoard = { 0, windowH() / 4, windowW() / 8, 3 * windowH() / 4 };
-		Rectangle rightSideBoard = { 7 * windowW() / 8, windowH() / 4, windowW() / 8, 3 * windowH() / 4 };
+		Rectangle topBoard = { 0, 0, static_cast<float>(windowW()), static_cast<float>(windowH() / 4) };
+		Rectangle leftSideBoard = { 0, static_cast<float>(windowH() / 4), static_cast<float>(windowW() / 8), static_cast<float>(3 * windowH() / 4) };
+		Rectangle rightSideBoard = { static_cast<float>(7 * windowW() / 8), static_cast<float>(windowH() / 4), static_cast<float>(windowW() / 8), static_cast<float>(3 * windowH() / 4 )};
 
 		// Draw Menu Boards
 		DrawRectangleRec(topBoard, DARKGRAY);

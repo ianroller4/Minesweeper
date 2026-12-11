@@ -3,8 +3,12 @@
 #include "model.h"
 #include "controller.h"
 
+#if defined(PLATFORM_WEB)
+#include <emscripten/emscripten.h>
+#endif
+
 namespace Mines {
-    int runMinesweeper() {
+    static void runMinesweeper() {
         Model model;
         model.initBoard();
         Controller controller;
@@ -23,10 +27,13 @@ namespace Mines {
         }
 
         CloseWindow();
-        return 0;
     }
 }
 
 int main() {
-    return Mines::runMinesweeper();
+    #if defined(PLATFORM_WEB)
+        emscripten_set_main_loop(Mines::runMinesweeper, 0, 1);
+    #else
+        Mines::runMinesweeper();
+    #endif
 }
